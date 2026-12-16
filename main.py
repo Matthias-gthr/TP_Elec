@@ -6,18 +6,13 @@ print("Prêt !")
 
 try:
     while True:
-        ordre = manette.lire_commande()
+        avance, virage, bouton = manette.lire_commandes()
 
-        if ordre == "AVANCER":
-            moteurs.avancer()
-        elif ordre == "RECULER":
-            moteurs.reculer()
-        elif ordre == "GAUCHE":
-            moteurs.gauche()
-        elif ordre == "DROITE":
-            moteurs.droite()
-        elif ordre == "STOP":
+        if bouton == "ARRET_URGENCE":
             moteurs.stop()
+            print("Arrêt d'urgence déclenché")
+        else:
+            moteurs.piloter(avance, virage)
 
         time.sleep(0.01)
 
